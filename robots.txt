@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://francisco-macagno.netlify.app/sitemap.xml
+Sitemap: https://franciscomacagno.com/sitemap.xml
