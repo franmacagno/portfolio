@@ -54,6 +54,8 @@ button{font-family:inherit;cursor:pointer}
 
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
 .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:760px){.grid-2{grid-template-columns:1fr}}
 
 .company-strip{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;padding:4px 0}
 .company-strip span{font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;color:var(--ink-dim)}
