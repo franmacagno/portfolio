@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeyTutor — Case Study — Francisco Macagno</title>
+<meta name="description" content="Designing the product infrastructure behind HeyTutor's tutoring platform — the HUB, District Admin, a reusable design system and Spark, the in-product learning companion.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div style="position:relative;width:100%;min-height:100vh;background:var(--bg);overflow-x:hidden">
+<div class="bg-ambient" aria-hidden="true"><span class="orb-1"></span><span class="orb-2"></span></div>
+
+<header class="nav">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="19" cy="16" r="1.6"/><circle cx="5" cy="16" r="1.6"/><line x1="12" y1="6.6" x2="12" y2="9.6"/><line x1="17.6" y1="15" x2="14.1" y2="13.2"/><line x1="6.4" y1="15" x2="9.9" y2="13.2"/></svg>
+    Francisco Macagno
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="ai.html">AI &amp; Innovation</a></li>
+  </ul>
+  <a href="index.html#contact" class="btn btn-primary" style="padding:10px 20px;font-size:13.5px">Let's talk</a>
+</header>
+<div class="nav-spacer" aria-hidden="true"></div>
+
+<main class="section-pad">
+  <div class="article" style="margin-top:40px">
+    <a href="experience.html" class="back-link">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      All Experience
+    </a>
+  </div>
+
+  <!-- COVER -->
+  <div class="article" style="margin-top:18px;gap:0">
+    <span class="case-role">PRODUCT DESIGN · EDTECH</span>
+    <h1 style="font-size:38px;line-height:1.15;margin-top:10px">Designing the product infrastructure behind HeyTutor's tutoring platform</h1>
+    <p style="color:var(--ink-dim);font-size:14px;margin-top:10px"><a href="https://heytutor.com/" target="_blank" rel="noopener">heytutor.com ↗</a></p>
+
+    <p class="lede"><strong>HeyTutor runs live, one-to-one tutoring for K–12 school districts across the U.S.</strong><span> As the platform grew, I worked across the tutor experience, the student experience, and the internal tools districts and administrators rely on — turning a fragmented set of tools into one coherent product ecosystem.</span></p>
+
+    <ul class="achv-list">
+      <li>Designed the HUB and District Admin reporting experience, including AI-generated progress summaries</li>
+      <li>Mapped the full tutor–student–district ecosystem and unified its design foundations</li>
+      <li>Turned a one-off widget request into a reusable design system other teams could configure independently</li>
+      <li>Designed Spark, HeyTutor's in-product learning companion</li>
+    </ul>
+  </div>
+
+  <div class="article" style="margin-top:28px">
+    <button type="button" class="editorial-media js-lightbox" style="text-decoration:none;cursor:pointer;border:none;padding:0" data-full="assets/img/heytutor-home-dashboard.png" data-alt="HeyTutor tutor-facing home dashboard, showing bonuses and community shoutouts" data-caption="The tutor-facing home dashboard — bonuses, community shoutouts and day-to-day program activity in one place." aria-label="View full image: HeyTutor tutor-facing home dashboard">
+      <img src="assets/img/heytutor-home-dashboard.png" alt="HeyTutor tutor-facing home dashboard, showing bonuses and community shoutouts">
+    </button>
+    <p class="editorial-caption">The tutor-facing home dashboard — bonuses, community shoutouts and day-to-day program activity in one place.</p>
+  </div>
+
+  <div class="article">
+
+    <h2 style="margin-top:56px"><span class="sec-title">Product in context.</span></h2>
+    <p class="body">HeyTutor partners with school districts to deliver live, one-to-one tutoring to students, alongside the tools tutors, administrators and district staff use to run the program day to day. Supporting K–12 education across the United States.</p>
+
+    <span class="eyebrow">Company metrics</span>
+    <div class="impact-stats">
+      <div class="impact-stat glass">
+        <span class="is-num">18+</span>
+        <span class="is-label">School districts — operational reach</span>
+      </div>
+      <div class="impact-stat glass">
+        <span class="is-num">5,900+</span>
+        <span class="is-label">Students — operational reach</span>
+      </div>
+      <div class="impact-stat glass">
+        <span class="is-num">+57%</span>
+        <span class="is-label">ELA growth — reported by HeyTutor</span>
+      </div>
+      <div class="impact-stat glass">
+        <span class="is-num">+51%</span>
+        <span class="is-label">Math growth — reported by HeyTutor</span>
+      </div>
+    </div>
+    <p class="editorial-caption">Operational reach and company-reported learning outcomes, shown for context — not a measure of my individual contribution.</p>
+
+    <h2><span class="sec-num">01</span><span class="sec-title">Joining a fragmented product ecosystem.</span></h2>
+    <p class="body">I joined HeyTutor as the product and design team worked to formalize a platform that had grown quickly: tutor tools, student tools, and the internal dashboards districts relied on had each evolved on their own timeline, with their own patterns.</p>
+    <p class="body">Before proposing new features, I mapped the ecosystem as it actually existed — who used each surface, and where the inconsistencies were costing time.</p>
+
+    <div class="diagram-wrap">
+      <div class="diagram-top-row">
+        <div class="diagram-customers">
+          <span class="dc-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9.4" r="2.4"></circle><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"></path><path d="M14.5 15.3c2.7.3 4.5 2 4.5 4.7"></path></svg></span>
+          <span class="dc-label">Students &amp; Tutors</span>
+        </div>
+        <div class="platforms-row">
+          <div class="platform platform-front">
+            <div class="platform-inner">
+              <div class="platform-label">Learning Experience</div>
+              <div class="platform-desc">Surfaces used during tutoring sessions</div>
+              <div class="tile-grid">
+                <div class="tile"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1"></rect><path d="M2 20h20"></path></svg><span>Tutor UI</span></div>
+                <div class="tile"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg><span>Student UI</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="platform platform-back">
+            <div class="platform-inner">
+              <div class="platform-label">Management &amp; Reporting</div>
+              <div class="platform-desc">Operational and oversight tools</div>
+              <div class="tile-grid">
+                <div class="tile"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1"></rect><path d="M2 20h20"></path></svg><span>HUB</span></div>
+                <div class="tile"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-5 8 5v12"></path><path d="M9 21v-6h6v6"></path></svg><span>District Admin</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="diagram-link-row"><span class="dash"></span><span class="mono" style="font-size:11px">LEARNING ↔ REPORTING</span><span class="dash"></span></div>
+      <div class="diagram-base">
+        <span class="base-title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 3 8l9 5 9-5-9-5Z"></path><path d="M3 13l9 5 9-5"></path></svg> Shared Foundation</span>
+        <span class="base-items">Design System<span class="sep">|</span>Components<span class="sep">|</span>Tokens</span>
+      </div>
+    </div>
+    <p class="editorial-caption">The HeyTutor ecosystem as I found it — learning surfaces and reporting tools that had grown apart, sitting on an inconsistent foundation.</p>
+
+    <h2><span class="sec-num">02</span><span class="sec-title">Turning design issues into product opportunities.</span></h2>
+    <p class="body">Many of the inconsistencies weren't isolated bugs — they were symptoms of the same underlying gap: no shared design language connecting the surfaces tutors, students and administrators used every day.</p>
+    <p class="body">Rather than fixing each surface in isolation, I reframed the work as a foundational opportunity: build the shared system first, then let every feature draw from it.</p>
+    <div class="vc-value-block" style="margin-top:4px">
+      <span class="vc-label vc-label-value">Value</span>
+      <p class="vc-value">Treating design debt as a product opportunity, not a backlog of individual fixes.</p>
+    </div>
+
+    <h2><span class="sec-num">03</span><span class="sec-title">Building the foundations for scale.</span></h2>
+    <p class="body">Working with engineering, we consolidated scattered, one-off components into a single design system other teams could build on:</p>
+    <ul class="practice-list">
+      <li>Audited existing UI patterns across the tutor, student, HUB and District Admin surfaces</li>
+      <li>Defined shared tokens, components and interaction patterns</li>
+      <li>Organized the system for reuse across current and future product surfaces</li>
+    </ul>
+
+    <div class="converge-row glass">
+      <div class="converge-chips">
+        <span class="converge-chip">Tutor UI patterns</span>
+        <span class="converge-chip">Student UI patterns</span>
+        <span class="converge-chip">HUB patterns</span>
+        <span class="converge-chip">District Admin patterns</span>
+      </div>
+      <span class="converge-arrow">↓</span>
+      <span class="converge-result">One design system</span>
+    </div>
+
+    <button type="button" class="editorial-media js-lightbox" style="cursor:pointer;border:none;padding:0" data-full="assets/img/heytutor-design-system.png" data-alt="Design system file organized into pages within the design tool" data-caption="The design system organized for reuse — shared pages, tokens and components across every HeyTutor surface." aria-label="View full image: design system file structure">
+      <img src="assets/img/heytutor-design-system.png" alt="Design system file organized into pages within the design tool">
+    </button>
+    <p class="editorial-caption">The design system organized for reuse — shared pages, tokens and components across every HeyTutor surface.</p>
+
+    <h2><span class="sec-num">04</span><span class="sec-title">Let tutors focus on teaching, not navigating.</span></h2>
+    <p class="body">Tutors spent part of every session navigating the tool itself — switching views, re-finding student context, re-entering information already available elsewhere in the system.</p>
+    <p class="body">I redesigned the live session workflow around what a tutor actually needs in the moment:</p>
+
+    <div class="compare-grid">
+      <div class="compare-col glass is-before">
+        <div class="compare-col-head">Before</div>
+        <ul>
+          <li>Student context scattered across separate screens</li>
+          <li>Manual steps to start and track a session</li>
+          <li>Navigation interrupted the flow of a lesson</li>
+        </ul>
+      </div>
+      <div class="compare-col glass is-after">
+        <div class="compare-col-head">After</div>
+        <ul>
+          <li>Session context surfaced in one view</li>
+          <li>Fewer steps between joining and teaching</li>
+          <li>Navigation reduced to what's needed mid-session</li>
+        </ul>
+      </div>
+    </div>
+
+    <button type="button" class="editorial-media js-lightbox" style="cursor:pointer;border:none;padding:0" data-full="assets/img/heytutor-class-running-redacted.png" data-alt="A live tutoring session screen, with student names and class code redacted for privacy" data-caption="A live session in progress. Student names and the class join code have been blurred for privacy." aria-label="View full image: a live tutoring session in progress">
+      <img src="assets/img/heytutor-class-running-redacted.png" alt="A live tutoring session screen, with student names and class code redacted for privacy">
+    </button>
+    <p class="editorial-caption">A live session in progress. Student names and the class join code have been blurred for privacy.</p>
+
+    <h2><span class="sec-num">05</span><span class="sec-title">Designing a system, not just a widget.</span></h2>
+    <p class="body">An early request for a single interactive widget became the starting point for a broader pattern: instead of building one component, I designed the rules behind it, so the curriculum team could configure new variations without design or engineering support each time.</p>
+
+    <div class="flow-row">
+      <span class="flow-step glass">Initial widget</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">Reusable design rules</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">AI-assisted prompt</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">Curriculum team autonomy</span>
+    </div>
+
+    <button type="button" class="editorial-media js-lightbox" style="cursor:pointer;border:none;padding:0;display:block;width:100%" data-full="assets/img/heytutor-widget-redacted.png" data-alt="Widget design states, with a student name redacted for privacy" data-caption="The resulting widget states. A student name has been blurred for privacy." aria-label="View full image: widget design states">
+      <img src="assets/img/heytutor-widget-redacted.png" alt="Widget design states, with a student name redacted for privacy" style="object-fit:cover;object-position:right center;max-height:420px;width:100%">
+    </button>
+    <p class="editorial-caption">The resulting widget states. A student name has been blurred for privacy.</p>
+
+    <h2><span class="sec-num">06</span><span class="sec-title">Making educational data actionable.</span></h2>
+    <p class="body">Districts and internal teams needed to see program activity and student progress without chasing manual reports. I designed the HUB and District Admin experiences around that need, and worked with the team to surface an AI-generated summary directly inside the reporting views.</p>
+
+    <div class="media-pair">
+      <figure style="margin:0">
+        <button type="button" class="editorial-media js-lightbox" style="margin-top:0;cursor:pointer;border:none;padding:0;width:100%" data-full="assets/img/heytutor-hub02-redacted.png" data-alt="HUB internal operations dashboard, with student names redacted for privacy" data-caption="The HUB internal operations view. Student names have been blurred for privacy." aria-label="View full image: HUB internal operations dashboard">
+          <img src="assets/img/heytutor-hub02-redacted.png" alt="HUB internal operations dashboard, with student names redacted for privacy">
+        </button>
+      </figure>
+      <figure style="margin:0">
+        <button type="button" class="editorial-media js-lightbox" style="margin-top:0;cursor:pointer;border:none;padding:0;width:100%" data-full="assets/img/heytutor-district.png" data-alt="District Admin progress reporting view" data-caption="The District Admin view — district-facing progress reporting." aria-label="View full image: District Admin progress reporting view">
+          <img src="assets/img/heytutor-district.png" alt="District Admin progress reporting view">
+        </button>
+      </figure>
+    </div>
+    <p class="editorial-caption">The HUB (internal operations) and District Admin (district-facing reporting) views. Student names in the HUB view have been blurred for privacy.</p>
+
+    <button type="button" class="editorial-media js-lightbox" style="cursor:pointer;border:none;padding:0" data-full="assets/img/heytutor-hub-chart02.png" data-alt="Lesson Path Chart with an AI-generated summary callout highlighted" data-caption="An AI-generated summary surfaced directly inside the reporting view, alongside the underlying proficiency data." aria-label="View full image: Lesson Path Chart with an AI-generated summary">
+      <img src="assets/img/heytutor-hub-chart02.png" alt="Lesson Path Chart with an AI-generated summary callout highlighted">
+    </button>
+    <p class="editorial-caption">An AI-generated summary surfaced directly inside the reporting view, alongside the underlying proficiency data.</p>
+
+    <button type="button" class="editorial-media js-lightbox" style="cursor:pointer;border:none;padding:0" data-full="assets/img/heytutor-hub-chart.png" data-alt="Proficiency breakdown chart, showing ELA performance by grade" data-caption="Proficiency breakdown, one of the underlying views the summary draws from." aria-label="View full image: proficiency breakdown chart">
+      <img src="assets/img/heytutor-hub-chart.png" alt="Proficiency breakdown chart, showing ELA performance by grade">
+    </button>
+    <p class="editorial-caption">Proficiency breakdown — one of the underlying views the AI-generated summary draws from. Numbers shown in these screenshots are product data, not verified performance metrics.</p>
+
+    <h2><span class="sec-num">07</span><span class="sec-title">Designing a companion, not a replacement for tutors.</span></h2>
+    <p class="body">Alongside the operational work, I designed Spark — a visual companion that appears across the student experience. The goal was never to position Spark as an AI tutor or a stand-in for the tutor; it's a supporting presence meant to make the product feel more welcoming to young students.</p>
+    <p class="body">I explored a range of visual directions before settling on a single identity, and sketched how that identity could evolve over time — not all of which is implemented today.</p>
+
+    <div class="stage-col-label" style="margin-top:28px">EXPLORATION</div>
+    <button type="button" class="editorial-media js-lightbox" style="margin-top:0;cursor:pointer;border:none;padding:0;width:100%" data-full="assets/img/heytutor-character03.png" data-alt="Grid of early character explorations combining different animal and robot forms" data-caption="Early exploration — testing different forms before settling on Spark's identity." aria-label="View full image: early character exploration grid">
+      <img src="assets/img/heytutor-character03.png" alt="Grid of early character explorations combining different animal and robot forms">
+    </button>
+    <p class="editorial-caption">Early exploration — testing different forms before settling on Spark's identity.</p>
+
+    <div class="stage-col-label" style="margin-top:28px">EVOLUTION CONCEPT</div>
+    <button type="button" class="editorial-media js-lightbox" style="margin-top:0;cursor:pointer;border:none;padding:0;width:100%" data-full="assets/img/heytutor-character-evolution.png" data-alt="A seven-step progression showing the character growing larger across stages" data-caption="A concept for Spark evolving alongside a student's progress — a direction I designed, not a fully implemented feature." aria-label="View full image: character growth progression concept">
+      <img src="assets/img/heytutor-character-evolution.png" alt="A seven-step progression showing the character growing larger across stages">
+    </button>
+    <p class="editorial-caption">A concept for Spark evolving alongside a student's progress — a direction I designed, not a fully implemented feature.</p>
+
+    <div class="stage-col-label" style="margin-top:28px">IN PRODUCT</div>
+    <div class="media-pair">
+      <figure style="margin:0">
+        <button type="button" class="editorial-media js-lightbox" style="margin-top:0;cursor:pointer;border:none;padding:0;width:100%" data-full="assets/img/heytutor-character-inicio.png" data-alt="Welcome and join-class screen featuring the student and Spark" data-caption="Spark as implemented today — present on the welcome screen and within lesson activities." aria-label="View full image: welcome screen featuring Spark">
+          <img src="assets/img/heytutor-character-inicio.png" alt="Welcome and join-class screen featuring the student and Spark">
+        </button>
+      </figure>
+      <figure style="margin:0">
+        <button type="button" class="editorial-media js-lightbox" style="margin-top:0;cursor:pointer;border:none;padding:0;width:100%" data-full="assets/img/heytutor-character-running.png" data-alt="Reading comprehension screen featuring the Spark icon" data-caption="Spark integrated into a reading-comprehension activity." aria-label="View full image: reading comprehension screen featuring Spark">
+          <img src="assets/img/heytutor-character-running.png" alt="Reading comprehension screen featuring the Spark icon">
+        </button>
+      </figure>
+    </div>
+    <p class="editorial-caption">Spark as implemented today — present on the welcome screen and within lesson activities.</p>
+
+    <div class="vc-value-block" style="margin-top:22px">
+      <span class="vc-label vc-label-value">Intended value</span>
+      <p class="vc-value">A friendlier, more approachable entry point for young students — a presence alongside the tutor, not a replacement for one.</p>
+    </div>
+
+    <h2><span class="sec-num">08</span><span class="sec-title">From design to production.</span></h2>
+    <p class="body">Work moved through a consistent process, from an initial requirement to a released feature:</p>
+
+    <div class="flow-row">
+      <span class="flow-step glass">Requirements</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">Ticket creation</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">Design &amp; iteration</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">Stakeholder validation</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">Engineering collaboration</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">Design QA</span><span class="flow-arrow">→</span>
+      <span class="flow-step glass">Release</span>
+    </div>
+
+    <h2><span class="sec-num">09</span><span class="sec-title">Impact &amp; Contributions.</span></h2>
+    <p class="body">Across the engagement, my contribution centered on four dimensions:</p>
+
+    <div class="value-grid">
+      <div class="value-card glass">
+        <div class="vc-head">
+          <span class="vc-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5-9-5Z"></path><path d="M3 13l9 5 9-5"></path></svg></span>
+          <div>
+            <span class="vc-num">01</span>
+            <div class="vc-title">Design Infrastructure</div>
+          </div>
+        </div>
+        <div>
+          <span class="vc-label">Contributions</span>
+          <p class="vc-contrib">A unified design system consolidating patterns scattered across the tutor, student, HUB and District Admin surfaces.</p>
+        </div>
+        <div class="vc-value-block">
+          <span class="vc-label vc-label-value">Value</span>
+          <p class="vc-value">A shared foundation that lets every surface evolve consistently, instead of independently.</p>
+        </div>
+      </div>
+
+      <div class="value-card glass">
+        <div class="vc-head">
+          <span class="vc-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5l6 3.5-6 3.5v-7Z"></path></svg></span>
+          <div>
+            <span class="vc-num">02</span>
+            <div class="vc-title">Product Transformation</div>
+          </div>
+        </div>
+        <div>
+          <span class="vc-label">Contributions</span>
+          <p class="vc-contrib">Redesigned the live tutoring workflow and session tooling around what tutors actually need in the moment.</p>
+        </div>
+        <div class="vc-value-block">
+          <span class="vc-label vc-label-value">Value</span>
+          <p class="vc-value">Less time navigating the product, more time spent teaching.</p>
+        </div>
+      </div>
+
+      <div class="value-card glass">
+        <div class="vc-head">
+          <span class="vc-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10"></path><path d="M11 20V4"></path><path d="M18 20v-7"></path></svg></span>
+          <div>
+            <span class="vc-num">03</span>
+            <div class="vc-title">Data &amp; AI Integration</div>
+          </div>
+        </div>
+        <div>
+          <span class="vc-label">Contributions</span>
+          <p class="vc-contrib">Designed the HUB and District Admin reporting experiences, including the surfacing of AI-generated progress summaries.</p>
+        </div>
+        <div class="vc-value-block">
+          <span class="vc-label vc-label-value">Value</span>
+          <p class="vc-value">Turning raw program data into something districts and internal teams could act on directly.</p>
+        </div>
+      </div>
+
+      <div class="value-card glass">
+        <div class="vc-head">
+          <span class="vc-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 7c-2.2-1.4-4.8-2-7.5-2v12.5c2.7 0 5.3.6 7.5 2 2.2-1.4 4.8-2 7.5-2V5c-2.7 0-5.3.6-7.5 2Z"></path><path d="M12 7v12.5"></path></svg></span>
+          <div>
+            <span class="vc-num">04</span>
+            <div class="vc-title">Organizational Enablement</div>
+          </div>
+        </div>
+        <div>
+          <span class="vc-label">Contributions</span>
+          <p class="vc-contrib">Documented the design system and the widget pattern rules so other teams, including curriculum, could build on them independently.</p>
+        </div>
+        <div class="vc-value-block">
+          <span class="vc-label vc-label-value">Value</span>
+          <p class="vc-value">Reducing reliance on design and engineering for day-to-day product configuration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MORE CASE STUDIES -->
+  <div class="stage-col-label" style="margin-top:64px;max-width:720px;margin-left:auto;margin-right:auto">MORE CASE STUDIES</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:14px;max-width:720px;margin-left:auto;margin-right:auto">
+    <a href="case-naranjax.html" class="other-case-card glass"><span class="eyebrow" style="font-size:11px">SERVICE DESIGN · FINTECH</span><span style="font-size:14.5px;font-weight:600;color:var(--ink)">NaranjaX — Aligning a financial ecosystem</span></a>
+    <a href="case-foxbox.html" class="other-case-card glass"><span class="eyebrow" style="font-size:11px">PRODUCT DESIGN · HEALTHCARE</span><span style="font-size:14.5px;font-weight:600;color:var(--ink)">Foxbox Digital — Product direction under uncertainty</span></a>
+  </div>
+
+  <div style="display:flex;justify-content:center;margin-top:48px">
+    <a href="index.html#contact" class="btn btn-primary">Let's Talk</a>
+  </div>
+</main>
+
+<div class="lightbox-backdrop" id="lightbox" hidden>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close full image view">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+</div>
+
+<footer style="padding:36px 80px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line)">
+  <span style="font-weight:600;color:var(--ink-dim);font-size:14px">© Francisco Macagno — Product &amp; Service Design</span>
+  <div style="display:flex;gap:20px;align-items:center;font-size:13px;color:var(--ink-faint)">
+    <a href="https://app.notion.com/p/CV-Francisco-Macagno-31f0449388f68039acfbe24a74817667?source=copy_link" target="_blank" rel="noopener" style="color:var(--ink-faint)">CV</a>
+    <a href="https://www.linkedin.com/in/franciscomacagno/" target="_blank" rel="noopener" style="color:var(--ink-faint)">LinkedIn</a>
+  </div>
+</footer>
+
+<script src="js/lightbox.js"></script>
+</body>
+</html>
