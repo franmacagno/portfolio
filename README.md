@@ -15,34 +15,25 @@ a working contact form and image lightboxes.
 - `js/lightbox.js` — shared image-lightbox behavior (used on the case studies and My Work)
 - `js/contact-form.js` — the Home page's contact form (validation, spam protection, and the real submit to Web3Forms)
 - `assets/img/` — all images used across the site
-- `netlify.toml` — Netlify config: security headers + caching rules
-- `robots.txt` / `sitemap.xml` — basic SEO plumbing (update the domain in both once you have one — see below)
+- `CNAME` — tells GitHub Pages which custom domain to serve the site on (franciscomacagno.com)
+- `robots.txt` / `sitemap.xml` — basic SEO plumbing
 
-**Not included in this first deploy:** Consulting and AI & Innovation pages.
-Both are marked "In development" in the original design and weren't part of
-this round, so their nav links currently point to pages that don't exist yet
-(`consulting.html`, `ai.html`). That's expected for now — just say the word
-when you want those built and wired in.
+**Not included yet:** the AI & Innovation page. It's marked "In development" in
+the original design, so its nav link currently points to a page that doesn't
+exist yet (`ai.html`). Just say the word when you want it built and wired in.
 
-## How to deploy on Netlify (no account setup beyond creating one)
+## Hosting: GitHub Pages
 
-**Fastest way — drag and drop:**
-1. Go to [app.netlify.com](https://app.netlify.com) and sign up / log in.
-2. On your sites dashboard, drag this whole `site` folder onto the page where it says "Drag and drop your site output folder here."
-3. Netlify gives you a live `*.netlify.app` URL within seconds. Done — the contact form and lightboxes work immediately, since everything is already wired up.
-4. To use your own domain: in the site's dashboard go to **Domain settings → Add a domain**, then point your domain's DNS at Netlify (they'll show you the exact records to add wherever you bought the domain). HTTPS is issued automatically once DNS resolves.
+This site is hosted on **GitHub Pages**, directly from this repo's `main`
+branch — no separate hosting account, no build step.
 
-That's it for a one-time deploy. The downside of drag-and-drop is that updating the site later means re-uploading the whole folder by hand each time.
-
-## Setting up push-to-deploy (recommended for ongoing updates)
-
-This is the answer to "can we have a process for future updates." The usual
-setup:
-
-1. Put this folder in a GitHub repository (you can create one at github.com and upload these files, or ask me to help set that up).
-2. In Netlify: **Add new site → Import an existing project → GitHub**, pick the repo.
-3. Build settings: leave the build command empty and set the publish directory to `.` (this is already in `netlify.toml`, so Netlify should pick it up automatically).
-4. From then on, every time you (or I) push a change to the repo's main branch, Netlify automatically rebuilds and deploys the new version within a minute — no manual upload needed. Netlify also builds a preview for any other branch or pull request, so you can review a change before it goes live.
+- Every push to `main` is picked up by GitHub Pages automatically and goes
+  live within a minute or two (GitHub's CDN caches pages for up to 10 minutes,
+  so a hard refresh may be needed to see a change immediately after a push).
+- The custom domain (`franciscomacagno.com`) is wired up via the `CNAME` file
+  in this repo plus DNS records pointed at GitHub Pages' IPs — that's already
+  configured, so you don't need to touch it unless the domain itself changes.
+- HTTPS is automatic and free, issued by GitHub once the domain is verified.
 
 ### Keeping the canvas and the live site in sync
 
@@ -58,9 +49,8 @@ future changes.
 
 - The site is fully static — no backend, no database, no login, no cookies — so the attack surface is minimal.
 - The contact form has client-side validation, a silent honeypot field, and a small math captcha to cut down on spam/bot submissions before they ever reach Web3Forms.
-- HTTPS is automatic and free once your domain is connected on Netlify.
-- `netlify.toml` sets baseline security headers (Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy) and caching rules — this requires no setup, Netlify reads it automatically on deploy.
-- **One thing worth doing once you have your final domain:** log into your Web3Forms dashboard and restrict the access key to that domain. Right now the key will accept submissions from anywhere it's used, which is normal for Web3Forms but worth locking down once the domain is final.
+- HTTPS is automatic and free via GitHub Pages once the domain is connected.
+- **One thing worth doing:** log into your Web3Forms dashboard and restrict the access key to franciscomacagno.com. Right now the key will accept submissions from anywhere it's used, which is normal for Web3Forms but worth locking down.
 - The Web3Forms access key in `js/contact-form.js` is meant to be public (that's how Web3Forms is designed to work — it's a routing key, not a secret like a password), but if you ever want to rotate it, it's the one line marked at the top of that file.
 
 ## Updating content later
