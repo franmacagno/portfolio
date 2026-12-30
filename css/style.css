@@ -345,6 +345,8 @@ main.section-pad{padding-top:0}
 .mode-grid p{font-size:13.5px;color:var(--ink-dim);line-height:1.55}
 .mode-output{border-left:2px solid var(--violet);padding:2px 0 2px 16px;width:100%;text-align:left}
 .mode-output .stage-col-label{color:var(--violet);margin-bottom:4px}
+.mode-field{width:100%;text-align:left}
+.mode-field p{font-size:13.5px;color:var(--ink-dim);line-height:1.55}
 .scope-note{text-align:center;font-size:13px;color:var(--ink-faint);max-width:460px}
 
 .footer-ray-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;align-items:stretch;padding:40px 44px}

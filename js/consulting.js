@@ -1,4 +1,4 @@
-// Consulting page — mode tabs + radar chart (static port of the Consulting board's logic)
+// Consulting page — role tabs + radar chart (static port of the Consulting board's logic)
 (function () {
   var RADAR_UNIT = [
     { x: 0, y: -1 },
@@ -9,51 +9,73 @@
     { x: -0.8660254, y: -0.5 }
   ];
   var RADAR_CX = 200, RADAR_CY = 200, RADAR_MAXR = 120;
+  var RADAR_AXES = ['Research & Analysis', 'Strategy & Concept', 'UX & Visual Design', 'Prototyping & Testing', 'Leadership & Management', 'AI & Technology'];
 
   var CONSULTING_MODES = [
     {
-      key: 'diagnose', label: 'Understand',
-      values: [95, 85, 95, 30, 15, 45],
-      need: "Identify problems and opportunities.",
-      desc: "I look beyond the initial request, questioning assumptions and connecting business needs, user experiences and internal processes to identify where my efforts can add the most value.",
-      input: "Business context, existing documentation, operational data and user feedback.",
-      role: "Understand the business, question assumptions, map the current experience and identify the problems worth solving.",
-      aiShort: "Research synthesis, documentation analysis and dynamic journey mapping.",
-      toolsText: "Claude · NotebookLM · Miro · n8n",
-      output: "Business or product diagnosis, identified opportunities and recommended next steps."
+      key: 'strategic', label: 'Strategic Designer',
+      values: [98, 90, 35, 50, 65, 70],
+      need: "Understand what's really happening.",
+      desc: "I look beyond the initial request, questioning assumptions and connecting business needs, user experiences and internal processes to identify the problems worth solving.",
+      idealFor: "Companies facing complex challenges, unclear requirements or operational inefficiencies.",
+      input: "Business challenges, existing documentation, operational data and stakeholder feedback.",
+      role: "Research, stakeholder interviews, ecosystem mapping, service analysis and problem definition.",
+      aiShort: "Research synthesis, data analysis, documentation review and pattern identification.",
+      toolsText: "Miro · Claude · NotebookLM · ChatGPT",
+      output: "Business diagnosis, journey maps, service blueprints, prioritized opportunities and recommended actions.",
+      experience: "Naranja, Foxbox."
     },
     {
-      key: 'define', label: 'Explore',
-      values: [65, 95, 80, 65, 35, 50],
-      need: "Find the right solution.",
-      desc: "I make sure we're solving the right problem before moving forward. I explore alternatives and evaluate them against business goals, technical feasibility, budget and time constraints.",
-      input: "A defined problem, business goals, budget and technical constraints.",
-      role: "Explore possible solutions, evaluate feasibility, define priorities and establish a realistic project scope.",
-      aiShort: "Market and competitor research, solution exploration and requirements documentation.",
-      toolsText: "Claude · ChatGPT · Miro",
-      output: "Solution proposals, prioritized requirements, estimated project scope and roadmap."
+      key: 'fullstack', label: 'Full-stack Designer',
+      values: [85, 95, 95, 95, 70, 80],
+      need: "From the first idea to a market-ready digital product.",
+      desc: "I work alongside founders and early-stage teams as a multidisciplinary design partner, combining strategy, research, UX/UI design and technical collaboration to define an MVP and establish the foundations of a new digital product.",
+      idealFor: "Startups, founders and small teams that need a versatile, end-to-end design partner.",
+      input: "Business ideas, market opportunities, initial requirements, budget, timelines and technical constraints.",
+      role: "Digital product conceptualization, MVP definition, UX/UI design, branding, visual assets, wireframes, user testing, backlog definition, product metrics, developer handoff and design QA.",
+      aiShort: "Market research, concept exploration, rapid prototyping, visual asset generation, requirements documentation and backlog organization.",
+      toolsText: "Figma · Miro · Claude · ChatGPT · GitHub · Storybook",
+      output: "Digital product concept, MVP scope, visual identity, interactive prototypes, high-fidelity designs, prioritized backlog, implementation specifications and measurement plan.",
+      experience: "1and1Life, Open Meta DAO."
     },
     {
-      key: 'create', label: 'Design',
-      values: [35, 45, 40, 95, 95, 85],
-      need: "Turn ideas into tangible solutions.",
-      desc: "I combine my design experience with AI-assisted workflows to quickly explore concepts, build prototypes and validate decisions in collaboration with users and development teams.",
-      input: "Solution concepts, product requirements and technical constraints.",
-      role: "Direct the design process, turn ideas into tangible solutions, collaborate with technical teams and coordinate validation.",
-      aiShort: "Interface exploration, rapid prototyping and design-to-development documentation.",
-      toolsText: "Figma · Claude · GitHub · Storybook",
-      output: "Interactive prototypes, design proposals, validation findings and implementation specifications, depending on the agreed scope."
+      key: 'product', label: 'Product Designer',
+      values: [50, 65, 98, 90, 50, 65],
+      need: "Bring your digital product to life.",
+      desc: "I take a hands-on approach to design, combining user experience, visual execution and technical collaboration to help teams deliver solutions ready for implementation.",
+      idealFor: "Companies developing, improving or launching digital products.",
+      input: "Product requirements, existing interfaces, brand guidelines, user feedback and technical constraints.",
+      role: "UX/UI design, visual direction, interaction design, design systems, developer handoff and design QA.",
+      aiShort: "Interface exploration, visual asset generation, rapid prototyping and design documentation.",
+      toolsText: "Figma · Claude · Storybook · GitHub",
+      output: "High-fidelity designs, interactive prototypes, reusable components, design specifications and implementation support.",
+      experience: "HeyTutor, Hydrogen Health, Ocient, RAY."
     },
     {
-      key: 'improve', label: 'Improve',
-      values: [80, 65, 75, 80, 55, 95],
-      need: "Improve what already exists.",
-      desc: "I use my Product and Service Design experience to identify friction across interfaces, processes and touchpoints, prioritizing changes based on their impact and implementation effort.",
-      input: "Existing products, workflows, performance data and user feedback.",
-      role: "Identify friction, evaluate the current experience, prioritize improvements and define how to measure their impact.",
-      aiShort: "Feedback analysis, product/process review and workflow automation opportunities.",
-      toolsText: "Claude · n8n · Figma · GitHub",
-      output: "Actionable improvements, prioritized backlog and measurement plan."
+      key: 'lead', label: 'Design Lead',
+      values: [65, 85, 65, 40, 98, 60],
+      need: "Build and scale your design team.",
+      desc: "Having built and led design teams, I help organizations establish the structure, processes and collaborative practices needed to make design more effective across the business.",
+      idealFor: "Growing companies, existing design teams or organizations building a design department.",
+      input: "Organizational structure, team capabilities, existing workflows, business goals and operational challenges.",
+      role: "Team building, mentoring, design strategy, workshop facilitation, process definition and cross-functional alignment.",
+      aiShort: "Knowledge management, workflow optimization, documentation and identification of automation opportunities.",
+      toolsText: "Miro · Figma · Notion · Jira · Claude",
+      output: "Team structure, design playbooks, operational frameworks, improved workflows and a design maturity roadmap.",
+      experience: "Naranja, Emergence, Foxbox."
+    },
+    {
+      key: 'ai', label: 'AI Consultant',
+      values: [95, 85, 35, 65, 75, 98],
+      need: "Find where AI can add real value.",
+      desc: "I combine my Product and Service Design experience with research into emerging AI technologies to identify practical opportunities for improving digital products, services and business operations.",
+      idealFor: "Companies looking to integrate AI but unsure where to start or which opportunities to prioritize.",
+      input: "Existing digital products, service journeys, internal workflows, repetitive tasks and business objectives.",
+      role: "Process mapping, AI research, opportunity identification, tool evaluation, preliminary feasibility analysis and prioritization.",
+      aiShort: "Workflow analysis, AI capability research, proof-of-concept exploration and automation mapping.",
+      toolsText: "Claude · ChatGPT · NotebookLM · n8n · Miro",
+      output: "AI opportunity maps, recommended tools, proposed use cases, preliminary feasibility assessments and an implementation roadmap.",
+      experience: "HeyTutor, AI-assisted design workflows."
     }
   ];
 
@@ -89,6 +111,8 @@
     if (need) need.textContent = mode.need;
     var desc = document.getElementById('modeDesc');
     if (desc) desc.textContent = mode.desc;
+    var idealFor = document.getElementById('modeIdealFor');
+    if (idealFor) idealFor.textContent = mode.idealFor;
     var input = document.getElementById('modeInput');
     if (input) input.textContent = mode.input;
     var role = document.getElementById('modeRole');
@@ -99,6 +123,8 @@
     if (tools) tools.textContent = mode.toolsText;
     var output = document.getElementById('modeOutput');
     if (output) output.textContent = mode.output;
+    var experience = document.getElementById('modeExperience');
+    if (experience) experience.textContent = mode.experience;
 
     var tabs = document.querySelectorAll('.mode-tab');
     tabs.forEach(function (tab, i) {
