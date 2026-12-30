@@ -44,6 +44,9 @@ main.section-pad{padding-top:0}
 .nav-links a{color:var(--ink-dim);text-decoration:none;font-size:14px;font-weight:500}
 .nav-links a:hover{color:var(--ink)}
 @media (max-width:900px){.nav{padding:14px 20px}.nav-links{display:none}}
+.nav-soon-label{position:relative;font-size:14px;font-weight:500;color:var(--ink-faint);cursor:default}
+.nav-soon-label::after{content:attr(data-tooltip);position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--glass-strong);border:1px solid var(--line);color:var(--ink-dim);font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:5px 10px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease;z-index:10}
+.nav-soon-label:hover::after{opacity:1}
 
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:20px}
 
