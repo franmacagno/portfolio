@@ -314,9 +314,9 @@ main.section-pad{padding-top:0}
 .framework-col-chart{display:flex;flex-direction:column;align-items:center;gap:18px}
 .framework-col-info{display:flex;flex-direction:column;gap:24px;padding-top:6px}
 
-.radar-chart-box{position:relative;max-width:320px;margin:0 auto;width:100%}
+.radar-chart-box{position:relative;max-width:460px;margin:0 auto;width:100%}
 .radar-chart-box svg{width:100%;height:auto;display:block;overflow:visible}
-.radar-avatar{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;overflow:hidden;border:2px solid var(--glass-strong);box-shadow:0 0 0 1px var(--line),0 10px 24px -10px rgba(0,0,0,0.6)}
+.radar-avatar{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid var(--glass-strong);box-shadow:0 0 0 1px var(--line),0 10px 24px -10px rgba(0,0,0,0.6)}
 .radar-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .radar-axis-label{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;fill:var(--ink-dim);transition:fill .3s ease}
 .radar-axis-label.is-high{fill:var(--violet);font-weight:700}
@@ -340,8 +340,8 @@ main.section-pad{padding-top:0}
 @media (max-width:760px){.footer-ray-case{padding:28px 0 28px}}
 .footer-cta{display:flex;flex-direction:column;gap:14px;align-items:flex-start;justify-content:center;text-align:left;padding:28px 26px;border-radius:16px;background:rgba(139,124,246,0.05);border:1px solid rgba(139,124,246,0.18)}
 
-.ray-card{display:flex;align-items:flex-start;gap:22px;border-radius:20px;max-width:760px;margin:0;width:100%;padding:0}
-.ray-media{flex:0 0 140px;width:140px;height:140px;border-radius:16px;overflow:hidden}
+.ray-card{display:flex;align-items:stretch;gap:22px;border-radius:20px;max-width:760px;margin:0;width:100%;height:100%;padding:0}
+.ray-media{flex:0 0 160px;width:160px;height:auto;min-height:140px;border-radius:16px;overflow:hidden}
 .ray-media img{width:100%;height:100%;object-fit:cover;display:block}
-.ray-body{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center;text-align:left}
-@media (max-width:560px){.ray-card{flex-direction:column;text-align:center;padding:24px}.ray-media{flex:0 0 96px;width:96px;height:96px}}
+.ray-body{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:flex-start;text-align:left}
+@media (max-width:560px){.ray-card{flex-direction:column;text-align:center;padding:24px;height:auto}.ray-media{flex:0 0 96px;width:96px;height:96px;min-height:0}}
