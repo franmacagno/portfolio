@@ -351,6 +351,10 @@ main.section-pad{padding-top:0}
 .footer-ray-case{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;padding:28px 24px 0 0}
 @media (max-width:760px){.footer-ray-case{padding:28px 0 28px}}
 .footer-cta{display:flex;flex-direction:column;gap:14px;align-items:flex-start;justify-content:center;text-align:left;padding:28px 26px;border-radius:16px;background:rgba(139,124,246,0.05);border:1px solid rgba(139,124,246,0.18)}
+.footer-cta-bar{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:28px 44px;background:rgba(255,255,255,0.03);border-top:1px solid var(--line)}
+.footer-cta-text{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left}
+.footer-cta-bar .btn{flex:0 0 auto;white-space:nowrap}
+@media (max-width:760px){.footer-cta-bar{flex-direction:column;align-items:stretch;padding:28px 24px}.footer-cta-bar .btn{width:100%}}
 
 .ray-card{display:flex;align-items:stretch;gap:22px;border-radius:20px;max-width:760px;margin:0;width:100%;height:100%;padding:0}
 .ray-media{flex:0 0 160px;width:160px;height:auto;min-height:140px;border-radius:16px;overflow:hidden}
