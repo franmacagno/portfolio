@@ -132,6 +132,22 @@
       tab.classList.toggle('mode-tab-active', active);
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
     });
+
+    var mobileLabel = document.getElementById('modeMobileLabel');
+    if (mobileLabel) mobileLabel.textContent = mode.label;
+    for (var d = 0; d < CONSULTING_MODES.length; d++) {
+      var dot = document.getElementById('modeDot' + d);
+      if (dot) dot.classList.toggle('mode-tab-active', d === idx);
+    }
+
+    currentMode = idx;
+  }
+
+  var currentMode = 0;
+
+  function goToMode(i) {
+    var n = CONSULTING_MODES.length;
+    render(((i % n) + n) % n);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -139,6 +155,29 @@
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () { render(i); });
     });
+
+    var prevBtn = document.getElementById('modePrevBtn');
+    var nextBtn = document.getElementById('modeNextBtn');
+    if (prevBtn) prevBtn.addEventListener('click', function () { goToMode(currentMode - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goToMode(currentMode + 1); });
+
+    var panel = document.getElementById('frameworkPanel');
+    if (panel) {
+      var touchStartX = null, touchStartY = null;
+      panel.addEventListener('touchstart', function (e) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      panel.addEventListener('touchend', function (e) {
+        if (touchStartX === null) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - (touchStartY || 0);
+        touchStartX = null; touchStartY = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+        if (dx < 0) goToMode(currentMode + 1); else goToMode(currentMode - 1);
+      }, { passive: true });
+    }
+
     render(0);
   });
 })();

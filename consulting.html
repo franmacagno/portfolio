@@ -43,13 +43,26 @@
   </div>
 
   <div class="framework-wide" style="margin-top:14px">
-    <div class="framework-panel glass">
+    <div class="framework-panel glass" id="frameworkPanel">
     <div class="mode-tabs" role="tablist" aria-label="Consulting roles">
       <button type="button" class="mode-tab mode-tab-active" role="tab" aria-selected="true">Strategic Designer</button>
       <button type="button" class="mode-tab" role="tab" aria-selected="false">Full-stack Designer</button>
       <button type="button" class="mode-tab" role="tab" aria-selected="false">Product Designer</button>
       <button type="button" class="mode-tab" role="tab" aria-selected="false">Design Lead</button>
       <button type="button" class="mode-tab" role="tab" aria-selected="false">AI Consultant</button>
+    </div>
+
+    <div class="mode-tabs-mobile" role="tablist" aria-label="Consulting roles">
+      <button type="button" class="mode-nav-arrow" id="modePrevBtn" aria-label="Previous role"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <span class="mode-tabs-mobile-label" id="modeMobileLabel">Strategic Designer</span>
+      <button type="button" class="mode-nav-arrow" id="modeNextBtn" aria-label="Next role"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+    </div>
+    <div class="mode-dots" aria-hidden="true">
+      <span class="mode-dot mode-tab-active" id="modeDot0"></span>
+      <span class="mode-dot" id="modeDot1"></span>
+      <span class="mode-dot" id="modeDot2"></span>
+      <span class="mode-dot" id="modeDot3"></span>
+      <span class="mode-dot" id="modeDot4"></span>
     </div>
 
     <div class="framework-grid">
