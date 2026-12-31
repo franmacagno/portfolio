@@ -85,6 +85,20 @@ main.section-pad{padding-top:0}
 .cv-link{font-size:13.5px;font-weight:600;color:var(--ink-dim);display:inline-flex;align-items:center;gap:6px}
 .cv-link:hover{color:var(--cyan)}
 
+/* hero profile cards + industry tags */
+.profile-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:14px;width:100%}
+.profile-card{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:12px 14px 13px;display:flex;flex-direction:column;gap:3px;height:100%}
+.profile-card-icon{color:var(--cyan);width:14px;height:14px;display:block;margin-bottom:1px}
+.profile-card-head{display:flex;align-items:center;gap:7px;margin-bottom:1px}
+.profile-card-head .profile-card-icon{margin-bottom:0}
+.profile-card-value{font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+.profile-card-support{font-size:11px;color:var(--ink-faint);line-height:1.25}
+.profile-card-payments{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.payment-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-faint)}
+.payment-badge-icon{width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;line-height:1;flex:0 0 auto}
+.industry-tags{display:flex;flex-wrap:wrap;gap:8px}
+.industry-tag{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;color:var(--ink-dim);padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,0.02)}
+
 /* hero media (Home) */
 .hero-media-wrap{position:relative;flex:1 1 380px;max-width:520px;min-width:280px;aspect-ratio:16/11;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -28px rgba(0,0,0,0.6);background:var(--glass)}
 .hero-media-wrap img{width:100%;height:100%;object-fit:cover;display:block}
